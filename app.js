@@ -22,7 +22,7 @@ const data=[
 {id:'cuerpo',type:'concept',g:2,title:'Cuerpo y participación',sub:'Arte multimedia',desc:'La persona como coautora',html:'<p>La obra interactiva configura condiciones para que el participante transforme la experiencia. En DESBORDE, el cuerpo y la voz son entradas del sistema, mientras la imagen conserva la huella de las acciones. El resultado no se define enteramente de antemano.</p>',rel:['desborde','ml5','sound','levin','hemmer']}
 ];
 const types={tp:'Producción',tech:'Tecnología',ref:'Referente',concept:'Concepto'};const byId=Object.fromEntries(data.map(d=>[d.id,d]));
-const desktop={varela:[24,37],presencia:[76,37],desborde:[50,75],p5:[14,16],resolume:[85,16],after:[94,48],ml5:[36,93],sound:[64,93],ia:[50,49],narrativa:[11,58],espacio:[66,15],tiempo:[50,34],cuerpo:[50,60]};
+const desktop={varela:[24,37],presencia:[76,37],desborde:[50,75],p5:[14,16],resolume:[85,16],after:[94,48],ml5:[36,93],sound:[64,93],ia:[50,46],narrativa:[11,58],espacio:[66,15],tiempo:[50,34],cuerpo:[50,60]};
 const mobile={varela:[23,25],presencia:[76,25],desborde:[50,72],p5:[15,15],resolume:[82,15],after:[83,36],ml5:[23,84],sound:[77,84],ia:[53,39],narrativa:[25,38],espacio:[65,9],tiempo:[50,51],cuerpo:[23,62]};
 const nodes = document.querySelector('#nodes');
 const canvas = document.querySelector('#field');
@@ -97,7 +97,7 @@ function positionMap(groupInView) {
   for (const [id, [x, y]] of Object.entries(coords)) {
     const group = byId[id].g;
     const [originX, originY] = coords[anchors[group]] ?? [x, y];
-    const scale = groupInView === -1 || id === 'ia' ? 1 : group === groupInView ? (compact ? 1.12 : 1.24) : (compact ? 0.9 : 0.82);
+    const scale = groupInView === -1 ? 1 : group === groupInView ? (compact ? 1.12 : 1.24) : (compact ? 0.9 : 0.82);
     const button = mapButtons.get(id);
     const marginX = button.offsetWidth * scale / 2 + 4;
     const marginY = button.offsetHeight * scale / 2 + 4;
