@@ -164,7 +164,9 @@ function positionMap(groupInView) {
 function positionConcept(concept, links) {
   const groups = [[], []];
   for (const id of links) groups[byId[id].type === 'tp' ? 0 : 1].push(id);
-  const layout = new Map([[concept, [50, 20]]]);
+  const layout = new Map([[concept, [50, 25]]]);
+  const distantConcepts = [...conceptPicker.options].map(option => option.value).filter(id => id !== concept);
+  distantConcepts.forEach((id, index) => layout.set(id, [17 + index * 33, 7]));
   groups.forEach((group, row) => {
     const y = row === 0 ? 49 : 77;
     group.forEach((id, index) => {
@@ -176,6 +178,7 @@ function positionConcept(concept, links) {
   for (const [id, button] of mapButtons) {
     const placement = layout.get(id);
     button.hidden = !placement;
+    button.disabled = distantConcepts.includes(id);
     if (!placement) continue;
     const [x, y] = placement;
     const margin = button.offsetWidth / 2 + 4;
@@ -217,7 +220,10 @@ function highlightMap() {
   if (concept) {
     positionConcept(concept, related);
   } else {
-    for (const button of mapButtons.values()) button.hidden = false;
+    for (const button of mapButtons.values()) {
+      button.hidden = false;
+      button.disabled = false;
+    }
     positionMap(groupInView);
   }
 
@@ -292,7 +298,7 @@ modeButtons.forEach(button => button.addEventListener('click', () => {
   mapField.classList.toggle('is-concept-view', conceptMode);
   resetMap.textContent = conceptMode ? 'Restablecer concepto' : 'Limpiar selección';
   mapInstruction.textContent = conceptMode
-    ? 'Elegí un concepto para ver qué trabajos y herramientas se conectan con esa idea.'
+    ? 'Usá el selector para cambiar de concepto y ver los trabajos y herramientas vinculados.'
     : projectInstruction;
   renderNodes();
 }));
