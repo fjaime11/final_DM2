@@ -24,16 +24,151 @@ const data=[
 const types={tp:'Producción',tech:'Tecnología',ref:'Referente',concept:'Concepto'};const byId=Object.fromEntries(data.map(d=>[d.id,d]));
 const desktop={varela:[24,37],presencia:[76,37],desborde:[50,75],p5:[14,16],resolume:[85,16],after:[94,48],ml5:[36,93],sound:[64,93],ia:[82,59],narrativa:[11,58],espacio:[66,15],tiempo:[50,34],cuerpo:[50,60]};
 const mobile={varela:[23,25],presencia:[76,25],desborde:[50,72],p5:[15,15],resolume:[82,15],after:[83,36],ml5:[23,84],sound:[77,84],ia:[82,46],narrativa:[25,38],espacio:[65,9],tiempo:[50,51],cuerpo:[23,62]};
-const nodes=document.querySelector('#nodes'),canvas=document.querySelector('#field'),ctx=canvas.getContext('2d');let coords=desktop,w,h,pointer=null,visited=new Set(),filter='all';const dialog=document.querySelector('#detail');let currentDemo=0;
-function renderNodes(){coords=innerWidth<=760?mobile:desktop;nodes.innerHTML='';Object.entries(coords).forEach(([id,[x,y]])=>{const d=byId[id],b=document.createElement('button');b.className='node '+d.type;b.style.cssText='left:'+x+'%;top:'+y+'%;color:'+colors[d.g];b.textContent=d.title;b.onclick=()=>open(id);nodes.appendChild(b)});resize()}
-function resize(){const r=canvas.getBoundingClientRect();w=r.width;h=r.height;canvas.width=w*devicePixelRatio;canvas.height=h*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);draw()}
-function draw(){ctx.clearRect(0,0,w,h);ctx.strokeStyle='#9b9e9133';ctx.lineWidth=.6;for(let x=0;x<w;x+=24){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=0;y<h;y+=24){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
-['varela','presencia','desborde'].forEach((id,g)=>{let [x,y]=coords[id];x=x*w/100;y=y*h/100;let px=pointer?(pointer.x-x)*.24:0,py=pointer?(pointer.y-y)*.24:0;ctx.strokeStyle=colors[g]+'90';for(let i=0;i<30;i++){ctx.beginPath();const radius=24+i*Math.min(w,h)*.006;const a=(g-1)*.9+i*.105;ctx.ellipse(x+px*(i/30),y+py*(i/30),radius*1.65,radius*.7,a,0,Math.PI*2);ctx.stroke()}});
-ctx.lineWidth=1;Object.entries(coords).forEach(([id,[x,y]])=>{byId[id].rel.forEach(k=>{if(!coords[k])return;ctx.strokeStyle=colors[byId[id].g]+'38';ctx.beginPath();ctx.moveTo(x*w/100,y*h/100);ctx.lineTo(coords[k][0]*w/100,coords[k][1]*h/100);ctx.stroke()})});}
-const wrap=document.querySelector('.map-wrap');wrap.addEventListener('pointermove',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=wrap.getBoundingClientRect();pointer={x:e.clientX-r.left,y:e.clientY-r.top};draw()});document.querySelector('#reset').onclick=()=>{pointer=null;draw()};window.addEventListener('resize',renderNodes);
+const nodes = document.querySelector('#nodes');
+const canvas = document.querySelector('#field');
+const ctx = canvas.getContext('2d');
+const mapButtons = new Map();
+const edges = new Map();
+const anchors = ['varela', 'presencia', 'desborde'];
+
+for (const id of Object.keys(desktop)) {
+  for (const related of byId[id].rel) {
+    if (!desktop[related]) continue;
+    const key = [id, related].sort().join(':');
+    if (!edges.has(key)) edges.set(key, [id, related]);
+  }
+}
+
+let coords = desktop;
+let width, height;
+let hovered = null, focused = null, selected = null;
+let filter = 'all';
+const dialog = document.querySelector('#detail');
+let currentDemo = 0;
+
+for (const id of Object.keys(desktop)) {
+  const item = byId[id];
+  const button = document.createElement('button');
+  button.className = 'node ' + item.type;
+  button.style.color = colors[item.g];
+  button.textContent = item.title;
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'touch') return;
+    hovered = id;
+    highlightMap();
+  });
+  button.addEventListener('pointerleave', () => {
+    if (hovered !== id) return;
+    hovered = null;
+    highlightMap();
+  });
+  button.addEventListener('focus', () => {
+    focused = id;
+    highlightMap();
+  });
+  button.addEventListener('blur', () => {
+    focused = null;
+    highlightMap();
+  });
+  button.addEventListener('click', () => {
+    selected = id;
+    highlightMap();
+    open(id);
+  });
+  mapButtons.set(id, button);
+  nodes.appendChild(button);
+}
+
+function renderNodes() {
+  coords = innerWidth <= 760 ? mobile : desktop;
+  for (const [id, [x, y]] of Object.entries(coords)) {
+    const button = mapButtons.get(id);
+    button.style.left = x + '%';
+    button.style.top = y + '%';
+  }
+  const rect = canvas.getBoundingClientRect();
+  width = rect.width;
+  height = rect.height;
+  canvas.width = width * devicePixelRatio;
+  canvas.height = height * devicePixelRatio;
+  ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  highlightMap();
+}
+
+function point(id) {
+  const [x, y] = coords[id];
+  return [x * width / 100, y * height / 100];
+}
+
+function highlightMap() {
+  const active = hovered ?? focused ?? selected;
+  const related = new Set();
+  const emphasized = [];
+
+  for (const edge of edges.values()) {
+    const [from, to] = edge;
+    if (from !== active && to !== active) continue;
+    related.add(from === active ? to : from);
+    emphasized.push(edge);
+  }
+
+  for (const [id, button] of mapButtons) {
+    button.classList.toggle('is-active', id === active);
+    button.classList.toggle('is-related', related.has(id));
+  }
+
+  ctx.clearRect(0, 0, width, height);
+  ctx.strokeStyle = '#9b9e9133';
+  ctx.lineWidth = 0.6;
+  ctx.beginPath();
+  for (let x = 0; x < width; x += 24) {
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, height);
+  }
+  for (let y = 0; y < height; y += 24) {
+    ctx.moveTo(0, y);
+    ctx.lineTo(width, y);
+  }
+  ctx.stroke();
+
+  anchors.forEach((id, group) => {
+    const [x, y] = point(id);
+    ctx.strokeStyle = colors[group] + '40';
+    for (let ring = 0; ring < 30; ring++) {
+      const radius = 24 + ring * Math.min(width, height) * 0.006;
+      ctx.beginPath();
+      ctx.ellipse(x, y, radius * 1.65, radius * 0.7, (group - 1) * 0.9 + ring * 0.105, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  });
+
+  function drawEdge([from, to], color) {
+    ctx.strokeStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(...point(from));
+    ctx.lineTo(...point(to));
+    ctx.stroke();
+  }
+
+  ctx.lineWidth = 1;
+  for (const edge of edges.values()) drawEdge(edge, active ? '#20252220' : '#20252248');
+  if (active) {
+    ctx.lineWidth = 3;
+    for (const edge of emphasized) drawEdge(edge, colors[byId[active].g]);
+  }
+}
+
+document.querySelector('#reset').addEventListener('click', () => {
+  hovered = null;
+  focused = null;
+  selected = null;
+  highlightMap();
+});
+window.addEventListener('resize', renderNodes);
 function cards(){document.querySelector('#cards').innerHTML=data.filter(d=>filter==='all'||d.type===filter).map(d=>'<button class="card" data-id="'+d.id+'"><small style="color:'+colors[d.g]+'">'+types[d.type]+' / '+d.sub+'</small><strong>'+d.title+'</strong><p>'+d.desc+'</p></button>').join('');document.querySelectorAll('.card').forEach(b=>b.onclick=()=>open(b.dataset.id))}
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(k=>k.setAttribute('aria-pressed',k===b));cards()});
-function open(id){let d=byId[id];visited.add(id);document.querySelector('#detail-type').textContent=types[d.type]+' / '+d.sub;document.querySelector('#detail-body').innerHTML='<h2 style="color:'+colors[d.g]+'">'+d.title+'</h2><p><strong>'+d.desc+'</strong></p>'+(d.flow?'<div class="flow">'+d.flow.map((v,i)=>'<div><b>'+['ENTRADA','PROCESO','SALIDA'][i]+'</b>'+v+'</div>').join('')+'</div>':'')+d.html+(d.url?'<a class="source" href="'+d.url+'" target="_blank" rel="noopener">Consultar sitio del referente o herramienta</a>':'')+'<h3>Conexiones</h3><div class="related">'+d.rel.map(k=>'<button data-related="'+k+'">'+byId[k].title+'</button>').join('')+'</div>';document.querySelectorAll('[data-related]').forEach(b=>b.onclick=()=>open(b.dataset.related));if(!dialog.open)dialog.showModal();dialog.scrollTop=0;document.querySelector('#close').focus();currentDemo++;if(id==='desborde')particles(currentDemo)}
+function open(id){let d=byId[id];document.querySelector('#detail-type').textContent=types[d.type]+' / '+d.sub;document.querySelector('#detail-body').innerHTML='<h2 style="color:'+colors[d.g]+'">'+d.title+'</h2><p><strong>'+d.desc+'</strong></p>'+(d.flow?'<div class="flow">'+d.flow.map((v,i)=>'<div><b>'+['ENTRADA','PROCESO','SALIDA'][i]+'</b>'+v+'</div>').join('')+'</div>':'')+d.html+(d.url?'<a class="source" href="'+d.url+'" target="_blank" rel="noopener">Consultar sitio del referente o herramienta</a>':'')+'<h3>Conexiones</h3><div class="related">'+d.rel.map(k=>'<button data-related="'+k+'">'+byId[k].title+'</button>').join('')+'</div>';document.querySelectorAll('[data-related]').forEach(b=>b.onclick=()=>open(b.dataset.related));if(!dialog.open)dialog.showModal();dialog.scrollTop=0;document.querySelector('#close').focus();currentDemo++;if(id==='desborde')particles(currentDemo)}
 document.querySelector('#close').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 function particles(token){const c=document.querySelector('#particle-demo'),g=c.getContext('2d');let W=c.width=c.clientWidth,H=c.height=c.clientHeight;let ps=Array.from({length:700},(_,i)=>({x:W/2+Math.cos(i*2.4)*Math.sqrt(i)*5,y:H/2+Math.sin(i*2.4)*Math.sqrt(i)*3}));let m={x:W/2,y:H/2};c.onpointermove=e=>{const r=c.getBoundingClientRect();m={x:e.clientX-r.left,y:e.clientY-r.top}};function tick(){if(!dialog.open||token!==currentDemo)return;g.fillStyle='#171d241a';g.fillRect(0,0,W,H);const k=+document.querySelector('#intensity').value/100;ps.forEach((p,i)=>{let dx=p.x-m.x,dy=p.y-m.y,dist=Math.hypot(dx,dy)||1;p.x+=dx/dist*Math.max(0,1-dist/100)*k*5+Math.sin(i)*.25;p.y+=dy/dist*Math.max(0,1-dist/100)*k*5+Math.cos(i)*.25;if(p.x<0||p.x>W||p.y<0||p.y>H){p.x=W/2+(Math.random()-.5)*90;p.y=H/2+(Math.random()-.5)*90}g.fillStyle=['#9dccdc','#b5a1d1','#e2b3bb'][i%3];g.fillRect(p.x,p.y,1.5,1.5)});if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(tick)}tick()}
 renderNodes();cards();
