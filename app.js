@@ -30,6 +30,38 @@ const ctx = canvas.getContext('2d');
 const mapButtons = new Map();
 const edges = new Map();
 const anchors = ['varela', 'presencia', 'desborde'];
+const connectionPanel = document.querySelector('#map-connections-content');
+const connectionNotes = [
+  ['ia', 'varela', 'Usamos IA generativa para desarrollar todo el código del misterio interactivo.'],
+  ['ia', 'presencia', 'La usamos principalmente para generar una imagen de la maqueta reinterpretada como un edificio real.'],
+  ['ia', 'desborde', 'Usamos IA generativa para desarrollar el código de la experiencia interactiva.'],
+  ['ml5', 'desborde', 'El movimiento del cuerpo se convierte en datos que modifican las partículas.'],
+];
+const connectionHint = connectionPanel.firstElementChild;
+let displayedNode;
+
+function showConnectionNotes(id) {
+  if (id === displayedNode) return;
+  displayedNode = id;
+  const notes = connectionNotes.filter(([from, to]) => from === id || to === id);
+  if (!notes.length) {
+    connectionPanel.replaceChildren(connectionHint);
+    return;
+  }
+
+  const list = document.createElement('ul');
+  for (const [from, to, explanation] of notes) {
+    const item = document.createElement('li');
+    const label = document.createElement('strong');
+    label.textContent = byId[from].title + ' → ' + byId[to].title;
+    const text = document.createElement('p');
+    text.textContent = explanation;
+    item.append(label, text);
+    list.append(item);
+  }
+  connectionPanel.replaceChildren(list);
+}
+
 
 for (const id of Object.keys(desktop)) {
   for (const related of byId[id].rel) {
@@ -118,7 +150,10 @@ function point(id) {
 
 function highlightMap() {
   const active = hovered ?? focused ?? selected;
-  const groupInView = anchors.indexOf(active);
+  showConnectionNotes(active);
+  // Keep the focused group in place when the pointer enters a secondary node.
+  const zoomAnchor = anchors.includes(hovered) ? hovered : focused ?? active;
+  const groupInView = anchors.indexOf(zoomAnchor);
   positionMap(groupInView);
   const related = new Set();
   const emphasized = [];
