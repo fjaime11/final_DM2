@@ -36,14 +36,30 @@ const connectionNotes = [
   ['ia', 'presencia', 'La usamos principalmente para generar una imagen de la maqueta reinterpretada como un edificio real.'],
   ['ia', 'desborde', 'Usamos IA generativa para desarrollar el código de la experiencia interactiva.'],
   ['ml5', 'desborde', 'El movimiento del cuerpo se convierte en datos que modifican las partículas.'],
+  ['tiempo', 'presencia', 'El ritmo está pautado por una secuencia audiovisual que vuelve a empezar en bucle.'],
+  ['tiempo', 'desborde', 'Las acciones del público activan las etapas y van construyendo la imagen con el tiempo.'],
+  ['narrativa', 'varela', 'Las decisiones del detective cambian los estados de la investigación.'],
+  ['narrativa', 'desborde', 'La voz, el movimiento y la respiración hacen avanzar la experiencia.'],
+  ['espacio', 'presencia', 'La geometría de la maqueta condiciona cómo se compone y se proyecta la imagen.'],
+  ['cuerpo', 'desborde', 'Los gestos y la voz dejan huellas que se acumulan en la composición.'],
 ];
 const connectionHint = connectionPanel.firstElementChild;
 let displayedNode;
 
+const conceptControl = document.querySelector('.concept-control');
+const conceptPicker = document.querySelector('#map-concept');
+const mapInstruction = document.querySelector('#map-instruction');
+const projectInstruction = mapInstruction.textContent;
+const modeButtons = document.querySelectorAll('[data-map-mode]');
+const resetMap = document.querySelector('#reset');
+let conceptMode = false;
+
 function showConnectionNotes(id) {
   if (id === displayedNode) return;
   displayedNode = id;
-  const notes = connectionNotes.filter(([from, to]) => from === id || to === id);
+  const notes = connectionNotes.filter(([from, to]) =>
+    from === id || (!conceptMode && to === id && byId[from].type !== 'concept')
+  );
   if (!notes.length) {
     connectionPanel.replaceChildren(connectionHint);
     return;
@@ -106,6 +122,7 @@ for (const id of Object.keys(desktop)) {
   });
   button.addEventListener('click', () => {
     selected = id;
+    if (conceptMode && item.type === 'concept') conceptPicker.value = id;
     highlightMap();
     open(id);
   });
@@ -149,24 +166,32 @@ function point(id) {
 }
 
 function highlightMap() {
+  const concept = conceptMode ? conceptPicker.value : null;
   const active = hovered ?? focused ?? selected;
-  showConnectionNotes(active);
+  showConnectionNotes(concept ?? active);
   // Keep the focused group in place when the pointer enters a secondary node.
   const zoomAnchor = anchors.includes(hovered) ? hovered : focused ?? active;
-  const groupInView = anchors.indexOf(zoomAnchor);
+  const groupInView = conceptMode ? -1 : anchors.indexOf(zoomAnchor);
   positionMap(groupInView);
   const related = new Set();
   const emphasized = [];
+  const conceptEdges = [];
 
   for (const edge of edges.values()) {
     const [from, to] = edge;
-    if (from !== active && to !== active) continue;
+    if (from === concept || to === concept) {
+      related.add(from === concept ? to : from);
+      conceptEdges.push(edge);
+    }
+    if (conceptMode || (from !== active && to !== active)) continue;
     related.add(from === active ? to : from);
     emphasized.push(edge);
   }
 
   for (const [id, button] of mapButtons) {
-    button.classList.toggle('is-active', id === active);
+    button.classList.toggle('is-active', id === (concept ?? active));
+    button.classList.toggle('is-explored', conceptMode && id === active && id !== concept);
+    button.classList.toggle('is-concept-button', conceptMode && byId[id].type === 'concept');
     button.classList.toggle('is-related', related.has(id));
   }
 
@@ -187,7 +212,7 @@ function highlightMap() {
   anchors.forEach((id, group) => {
     const [x, y] = point(id);
     const scale = groupInView === -1 ? 1 : group === groupInView ? 1.24 : 0.76;
-    ctx.strokeStyle = colors[group] + '40';
+    ctx.strokeStyle = colors[group] + (conceptMode ? '20' : '40');
     for (let ring = 0; ring < 30; ring++) {
       const radius = (24 + ring * Math.min(width, height) * 0.006) * scale;
       ctx.beginPath();
@@ -208,15 +233,42 @@ function highlightMap() {
   for (const edge of edges.values()) {
     const [from, to] = edge;
     const crossesGroups = byId[from].g !== byId[to].g;
-    drawEdge(edge, crossesGroups || !active ? '#20252266' : '#20252230');
+    drawEdge(edge, conceptMode ? '#20252245' : crossesGroups || !active ? '#20252266' : '#20252230');
   }
-  if (active) {
+  if (concept) {
+    ctx.lineWidth = 3;
+    for (const edge of conceptEdges) drawEdge(edge, colors[byId[concept].g]);
+  }
+  if (active && !conceptMode) {
     ctx.lineWidth = 3;
     for (const edge of emphasized) drawEdge(edge, colors[byId[active].g]);
   }
 }
 
-document.querySelector('#reset').addEventListener('click', () => {
+modeButtons.forEach(button => button.addEventListener('click', () => {
+  const nextMode = button.dataset.mapMode === 'concept';
+  if (nextMode === conceptMode) return;
+  conceptMode = nextMode;
+  displayedNode = undefined;
+  hovered = null;
+  focused = null;
+  selected = null;
+  modeButtons.forEach(mode => mode.setAttribute('aria-pressed', mode === button));
+  conceptControl.hidden = !conceptMode;
+  resetMap.textContent = conceptMode ? 'Restablecer concepto' : 'Limpiar selección';
+  mapInstruction.textContent = conceptMode
+    ? 'Elegí un concepto para destacar sus conexiones. Seleccioná un nodo para abrir su ficha.'
+    : projectInstruction;
+  highlightMap();
+}));
+
+conceptPicker.addEventListener('change', () => {
+  selected = null;
+  highlightMap();
+});
+
+resetMap.addEventListener('click', () => {
+  if (conceptMode) conceptPicker.selectedIndex = 0;
   hovered = null;
   focused = null;
   selected = null;

@@ -24,3 +24,12 @@
 .comparison-project dt{font:12px/1.5 var(--mono);margin-bottom:4px}
 .comparison-project dd{margin:0;font-size:15px;line-height:1.45}
 @media(max-width:760px){.comparison-grid{grid-template-columns:1fr}.comparison{padding-bottom:32px}}
+
+.map-label{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 24px}
+.map-controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.map-modes{display:flex;gap:4px}
+.map-modes button,.concept-control select{border:1px solid var(--line);background:var(--paper);padding:6px 8px;color:var(--ink)}
+.map-modes button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.concept-control select{font:inherit;margin-left:4px;max-width:100%}
+.node.is-concept-button{border-width:2px}
+.node.is-explored{box-shadow:0 0 0 2px var(--ink)}
