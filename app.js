@@ -26,6 +26,7 @@ const desktop={varela:[24,37],presencia:[76,37],desborde:[50,75],p5:[14,16],reso
 const mobile={varela:[23,25],presencia:[76,25],desborde:[50,72],p5:[15,15],resolume:[82,15],after:[83,36],ml5:[23,84],sound:[77,84],ia:[53,39],narrativa:[25,38],espacio:[65,9],tiempo:[50,51],cuerpo:[23,62]};
 const nodes = document.querySelector('#nodes');
 const canvas = document.querySelector('#field');
+const mapField = canvas.parentElement;
 const ctx = canvas.getContext('2d');
 const mapButtons = new Map();
 const edges = new Map();
@@ -122,7 +123,6 @@ for (const id of Object.keys(desktop)) {
   });
   button.addEventListener('click', () => {
     selected = id;
-    if (conceptMode && item.type === 'concept') conceptPicker.value = id;
     highlightMap();
     open(id);
   });
@@ -161,6 +161,33 @@ function positionMap(groupInView) {
   }
 }
 
+function positionConcept(concept, links) {
+  const groups = [[], []];
+  for (const id of links) groups[byId[id].type === 'tp' ? 0 : 1].push(id);
+  const layout = new Map([[concept, [50, 20]]]);
+  groups.forEach((group, row) => {
+    const y = row === 0 ? 49 : 77;
+    group.forEach((id, index) => {
+      const x = group.length === 1 ? 50 : 22 + 56 * index / (group.length - 1);
+      layout.set(id, [x, y]);
+    });
+  });
+
+  for (const [id, button] of mapButtons) {
+    const placement = layout.get(id);
+    button.hidden = !placement;
+    if (!placement) continue;
+    const [x, y] = placement;
+    const margin = button.offsetWidth / 2 + 4;
+    const centerX = Math.min(width - margin, Math.max(margin, x * width / 100));
+    const centerY = y * height / 100;
+    positions.set(id, [centerX, centerY]);
+    button.style.left = centerX + 'px';
+    button.style.top = centerY + 'px';
+    button.style.transform = 'translate(-50%, -50%)';
+  }
+}
+
 function point(id) {
   return positions.get(id);
 }
@@ -172,7 +199,6 @@ function highlightMap() {
   // Keep the focused group in place when the pointer enters a secondary node.
   const zoomAnchor = anchors.includes(hovered) ? hovered : focused ?? active;
   const groupInView = conceptMode ? -1 : anchors.indexOf(zoomAnchor);
-  positionMap(groupInView);
   const related = new Set();
   const emphasized = [];
   const conceptEdges = [];
@@ -188,10 +214,16 @@ function highlightMap() {
     emphasized.push(edge);
   }
 
+  if (concept) {
+    positionConcept(concept, related);
+  } else {
+    for (const button of mapButtons.values()) button.hidden = false;
+    positionMap(groupInView);
+  }
+
   for (const [id, button] of mapButtons) {
     button.classList.toggle('is-active', id === (concept ?? active));
     button.classList.toggle('is-explored', conceptMode && id === active && id !== concept);
-    button.classList.toggle('is-concept-button', conceptMode && byId[id].type === 'concept');
     button.classList.toggle('is-related', related.has(id));
   }
 
@@ -209,10 +241,12 @@ function highlightMap() {
   }
   ctx.stroke();
 
-  anchors.forEach((id, group) => {
+  const fieldAnchors = concept ? [concept] : anchors;
+  fieldAnchors.forEach(id => {
+    const group = byId[id].g;
     const [x, y] = point(id);
     const scale = groupInView === -1 ? 1 : group === groupInView ? 1.24 : 0.76;
-    ctx.strokeStyle = colors[group] + (conceptMode ? '20' : '40');
+    ctx.strokeStyle = colors[group] + '40';
     for (let ring = 0; ring < 30; ring++) {
       const radius = (24 + ring * Math.min(width, height) * 0.006) * scale;
       ctx.beginPath();
@@ -230,10 +264,10 @@ function highlightMap() {
   }
 
   ctx.lineWidth = 1;
-  for (const edge of edges.values()) {
+  for (const edge of concept ? [] : edges.values()) {
     const [from, to] = edge;
     const crossesGroups = byId[from].g !== byId[to].g;
-    drawEdge(edge, conceptMode ? '#20252245' : crossesGroups || !active ? '#20252266' : '#20252230');
+    drawEdge(edge, crossesGroups || !active ? '#20252266' : '#20252230');
   }
   if (concept) {
     ctx.lineWidth = 3;
@@ -255,11 +289,12 @@ modeButtons.forEach(button => button.addEventListener('click', () => {
   selected = null;
   modeButtons.forEach(mode => mode.setAttribute('aria-pressed', mode === button));
   conceptControl.hidden = !conceptMode;
+  mapField.classList.toggle('is-concept-view', conceptMode);
   resetMap.textContent = conceptMode ? 'Restablecer concepto' : 'Limpiar selección';
   mapInstruction.textContent = conceptMode
-    ? 'Elegí un concepto para destacar sus conexiones. Seleccioná un nodo para abrir su ficha.'
+    ? 'Elegí un concepto para ver qué trabajos y herramientas se conectan con esa idea.'
     : projectInstruction;
-  highlightMap();
+  renderNodes();
 }));
 
 conceptPicker.addEventListener('change', () => {
