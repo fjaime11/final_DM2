@@ -1,14 +1,14 @@
-const colors=['#a95018','#245a98','#784685'];
+const colors=['#a95018','#245a98','#784685','#3e5048'];
 const data=[
-{id:'varela',type:'tp',g:0,title:'Caso Varela',sub:'La bola de nieve · TP1',desc:'Ilustración × código × narrativa policial',html:'<h3>Qué buscábamos</h3><p>Construir un misterio interactivo mediante personajes y escenarios dibujados íntegramente con p5.js. El visitante asume el rol de detective, recorre habitaciones, conversa con sospechosos, reúne pistas y formula una acusación.</p><div class="diagram"><span>Explorar</span>→<span>Encontrar pistas</span>→<span>Cuaderno</span>→<span>Acusar</span></div><div class="caption">Reinterpretación del flujo narrativo a partir del código original.</div><h3>Qué resolvimos</h3><p>Una lógica de estados conecta las habitaciones, diálogos y pistas. Los personajes modifican pequeños gestos según el acercamiento del cursor y el avance de la investigación. La ilustración pasa de ser estática a responder a las decisiones.</p><img class="media" src="assets/varela.svg" alt="Esquema ilustrado de una habitación con zonas de interacción"><div class="caption">Reinterpretación visual de la sala del proyecto, no captura de la entrega original.</div><h3>Qué cambiaría</h3><p>Revisaría la claridad de las zonas interactivas y probaría el recorrido con más usuarios para equilibrar descubrimiento y orientación.</p>',rel:['p5','narrativa','reas','lieberman','desborde']},
+{id:'varela',type:'tp',g:0,title:'Caso Varela',sub:'La bola de nieve · TP1',desc:'Ilustración × código × narrativa policial',html:'<h3>Qué buscábamos</h3><p>Construir un misterio interactivo mediante personajes y escenarios dibujados íntegramente con p5.js. El visitante asume el rol de detective, recorre habitaciones, conversa con sospechosos, reúne pistas y formula una acusación.</p><div class="diagram"><span>Explorar</span>→<span>Encontrar pistas</span>→<span>Cuaderno</span>→<span>Acusar</span></div><div class="caption">Reinterpretación del flujo narrativo a partir del código original.</div><h3>Qué resolvimos</h3><p>Una lógica de estados conecta las habitaciones, diálogos y pistas. Los personajes modifican pequeños gestos según el acercamiento del cursor y el avance de la investigación. La ilustración pasa de ser estática a responder a las decisiones.</p><img class="media" src="assets/varela.svg" alt="Esquema ilustrado de una habitación con zonas de interacción"><div class="caption">Reinterpretación visual de la sala del proyecto, no captura de la entrega original.</div><h3>Qué cambiaría</h3><p>Revisaría la claridad de las zonas interactivas y probaría el recorrido con más usuarios para equilibrar descubrimiento y orientación.</p>',rel:['p5','narrativa','reas','lieberman','desborde','ia']},
 {id:'presencia',type:'tp',g:1,title:'Presencia eléctrica',sub:'Videomapping · TP2',desc:'Arquitectura × imagen × ritmo',html:'<img class="media" src="assets/presencia-01.jpg" alt="Portada original de Presencia eléctrica"><div class="caption">Registro original · presentación del TP2 · Jaime, Manieri y Muñoz.</div><h3>Qué buscábamos</h3><p>Transformar una arquitectura aparentemente inerte mediante una energía que progresivamente la activa, altera y transforma.</p><div class="diagram"><span>Estática</span>→<span>Activación</span>→<span>Alteración</span>→<span>Colapso</span>→<span>Transformación</span></div><h3>Qué resolvimos</h3><p>El proyecto articuló geometrías, luces, pulsaciones, glitch y música. La maqueta se reinterpretó como arquitectura a escala mediante IA. El proceso incluyó Resolume Arena y After Effects, con problemas de mapeo y visualización documentados.</p><img class="media" loading="lazy" src="assets/arquitectura-06.jpg" alt="Comparación original de maqueta y edificio reinterpretado con IA"><img class="media" loading="lazy" src="assets/proceso-09.jpg" alt="Registro del proceso con Resolume y After Effects"><div class="caption">Páginas 6 y 9 de la presentación original.</div><h3>Qué cambiaría</h3><p>Destinaría más tiempo a las pruebas de proyección y a la adaptación geométrica antes del montaje final. Fue el trabajo más complejo en relación con el tiempo disponible.</p>',rel:['resolume','after','ia','espacio','tiempo','justice','ikeda','antivj']},
-{id:'desborde',type:'tp',g:2,title:'DESBORDE',sub:'Obra multimedia · TP3',desc:'Emoción × programación × cuerpo',html:'<h3>Qué buscábamos</h3><p>Dar lugar a lo que contenemos mediante una obra interactiva en la que voz, movimiento y respiración dejan una huella visual. La tecnología es el medio para materializar una intención expresiva.</p><canvas class="demo" id="particle-demo" aria-label="Reinterpretación reactiva del campo de partículas de DESBORDE"></canvas><label class="demo-control">Intensidad de la descarga <input id="intensity" type="range" min="0" max="100" value="35"></label><div class="caption">Reinterpretación interactiva del sistema de partículas. No utiliza cámara ni micrófono; el cursor y el control simulan las entradas.</div><h3>Qué resolvimos</h3><p>Tres etapas acumulativas: conversación (puntos), descarga (nebulosa) y respiración (líneas). MoveNet mediante ml5.js estima puntos del cuerpo; p5.sound analiza amplitud y detecta aplausos mediante umbrales; la Web Speech API reconoce “Hola”. Las huellas permanecen y la composición final depende de cada participante.</p><div class="diagram"><span>Conversación</span>→<span>Descarga</span>→<span>Respiración</span></div><h3>Qué cambiaría</h3><p>Profundizaría las pruebas en distintas condiciones de iluminación, ruido y distancia a cámara, para que la experiencia sea más robusta.</p>',rel:['p5','ml5','sound','cuerpo','narrativa','levin','hemmer']},
+{id:'desborde',type:'tp',g:2,title:'DESBORDE',sub:'Obra multimedia · TP3',desc:'Emoción × programación × cuerpo',html:'<h3>Qué buscábamos</h3><p>Dar lugar a lo que contenemos mediante una obra interactiva en la que voz, movimiento y respiración dejan una huella visual. La tecnología es el medio para materializar una intención expresiva.</p><canvas class="demo" id="particle-demo" aria-label="Reinterpretación reactiva del campo de partículas de DESBORDE"></canvas><label class="demo-control">Intensidad de la descarga <input id="intensity" type="range" min="0" max="100" value="35"></label><div class="caption">Reinterpretación interactiva del sistema de partículas. No utiliza cámara ni micrófono; el cursor y el control simulan las entradas.</div><h3>Qué resolvimos</h3><p>Tres etapas acumulativas: conversación (puntos), descarga (nebulosa) y respiración (líneas). MoveNet mediante ml5.js estima puntos del cuerpo; p5.sound analiza amplitud y detecta aplausos mediante umbrales; la Web Speech API reconoce “Hola”. Las huellas permanecen y la composición final depende de cada participante.</p><div class="diagram"><span>Conversación</span>→<span>Descarga</span>→<span>Respiración</span></div><h3>Qué cambiaría</h3><p>Profundizaría las pruebas en distintas condiciones de iluminación, ruido y distancia a cámara, para que la experiencia sea más robusta.</p>',rel:['p5','ml5','sound','cuerpo','narrativa','levin','hemmer','ia']},
 {id:'p5',type:'tech',g:0,title:'p5.js',sub:'Programación creativa',desc:'Dibujar, animar y diseñar comportamientos',flow:['Instrucciones, variables, mouse y teclado','setup() inicializa; draw() actualiza; funciones y estados transforman parámetros','Imagen interactiva en canvas'],html:'<h3>Posibilidades</h3><p>Permite diseñar gráficos originales, estados narrativos y sistemas generativos, desde personajes hasta partículas.</p><h3>Límites y elección</h3><p>La complejidad exige organizar el código y cuidar el rendimiento. Lo elegiría cuando las reglas de comportamiento sean parte del lenguaje visual, no para editar un video lineal.</p>',url:'https://p5js.org/',rel:['varela','desborde','reas','lieberman']},
 {id:'resolume',type:'tech',g:1,title:'Resolume Arena',sub:'Video expandido',desc:'Composición y mapping en tiempo real',flow:['Clips, fuentes y controles','Capas, mezcla, efectos y ajuste de segmentos de salida','Proyección adaptada a una superficie'],html:'<h3>Posibilidades</h3><p>La mezcla en vivo permite sincronizar visuales y música, intervenir arquitectura y diseñar experiencias audiovisuales en eventos.</p><h3>Límites y elección</h3><p>El resultado depende de la calibración, del proyector y de la geometría real. Lo elegiría para mapping y composición en vivo; para animaciones cuadro a cuadro, After Effects ofrece otro tipo de control.</p>',url:'https://resolume.com/',rel:['presencia','after','justice','antivj']},
 {id:'after',type:'tech',g:1,title:'After Effects',sub:'Composición audiovisual',desc:'Control temporal y composición por capas',flow:['Capas, imágenes y formas','Fotogramas clave, máscaras, efectos y composición','Secuencia audiovisual renderizada'],html:'<h3>Posibilidades</h3><p>Permite planificar con precisión ritmo, movimiento y transformaciones visuales.</p><h3>Límites y elección</h3><p>El render previo dificulta responder a datos inesperados en vivo. Lo elegiría para preparar material audiovisual que luego pueda mezclarse o mapearse en Resolume.</p>',url:'https://www.adobe.com/products/aftereffects.html',rel:['presencia','resolume','tiempo']},
 {id:'ml5',type:'tech',g:2,title:'ml5.js',sub:'Aprendizaje automático',desc:'El cuerpo como dato',flow:['Fotogramas de la cámara','Modelo MoveNet estima puntos articulares y niveles de confianza','Coordenadas para influir en partículas'],html:'<h3>Posibilidades</h3><p>Permite que las manos y el movimiento corporal funcionen como interfaz sin controles físicos.</p><h3>Límites y elección</h3><p>La detección puede fallar con oclusiones, poca luz o bajo rendimiento. Lo elegiría para interacción corporal; no interpreta por sí mismo emociones ni reconoce el significado de la voz.</p>',url:'https://ml5js.org/',rel:['desborde','cuerpo','hemmer']},
 {id:'sound',type:'tech',g:2,title:'p5.sound',sub:'Audio reactivo',desc:'La señal sonora como entrada visual',flow:['Señal del micrófono','Análisis de amplitud, umbrales y detección de picos','Modulación gráfica y avance por aplauso'],html:'<h3>Posibilidades</h3><p>Relaciona volumen y ritmo con la imagen en tiempo real.</p><h3>Límites y elección</h3><p>El ruido ambiental y la sensibilidad requieren calibración; un pico no siempre es un aplauso. Lo elegiría para reactividad sonora y no para transcribir lenguaje, función de la Web Speech API.</p>',url:'https://p5js.org/reference/p5.sound/',rel:['desborde','levin','tiempo']},
-{id:'ia',type:'tech',g:1,title:'IA generativa',sub:'Simulación visual',desc:'De la maqueta a la arquitectura',flow:['Fotografía de maqueta e indicaciones','Generación de una interpretación arquitectónica','Imagen de un contexto expositivo posible'],html:'<h3>Posibilidades</h3><p>Permite imaginar el proyecto en otras escalas y contextos antes de construirlo.</p><h3>Límites y elección</h3><p>Puede modificar geometrías o producir resultados físicamente inviables. La usaría para visualizar hipótesis, no como prueba de que un montaje real funciona.</p>',rel:['presencia','espacio']},
+{id:'ia',type:'tech',g:3,title:'IA generativa',sub:'Herramienta transversal',desc:'Exploración de alternativas para los tres trabajos',flow:['Consigna, referencias o materiales del proyecto','Generación y revisión de variantes','Propuestas para evaluar e integrar al trabajo'],html:'<h3>Posibilidades</h3><p>Usamos IA generativa en Caso Varela, Presencia eléctrica y DESBORDE. En Presencia eléctrica permitió imaginar la maqueta como arquitectura a escala.</p><h3>Límites y elección</h3><p>Puede modificar geometrías o producir resultados físicamente inviables. La usaría para explorar hipótesis y contrastaría sus resultados con las necesidades de cada trabajo.</p>',rel:['varela','presencia','desborde','espacio']},
 {id:'reas',type:'ref',g:0,title:'Casey Reas',sub:'Process',desc:'Reglas como materia visual',html:'<p>Sus obras Process exploran sistemas de instrucciones que dan lugar a formas y comportamientos visuales. Me interesa la idea de diseñar las reglas de una imagen en lugar de determinar cada uno de sus detalles. Dialoga con el dibujo programado de Caso Varela y las partículas de DESBORDE.</p>',url:'https://reas.com/',rel:['p5','varela','desborde']},
 {id:'lieberman',type:'ref',g:0,title:'Zach Lieberman',sub:'Daily Sketches',desc:'Código como práctica gráfica',html:'<p>Sus experimentos diarios con código creativo muestran cómo reglas sencillas pueden generar variaciones visuales expresivas. Lo relaciono con la posibilidad de incorporar la programación al proceso de diseño gráfico, como en Caso Varela.</p>',url:'https://zach.li/',rel:['p5','varela']},
 {id:'ikeda',type:'ref',g:1,title:'Ryoji Ikeda',sub:'test pattern',desc:'Datos, ritmo y percepción',html:'<p>test pattern transforma datos en patrones audiovisuales de alto contraste. Me interesa cómo el ritmo y la escala modifican la percepción del espacio, una relación que atraviesa Presencia eléctrica.</p>',url:'https://www.ryojiikeda.com/project/testpattern/',rel:['presencia','tiempo','espacio']},
@@ -22,8 +22,8 @@ const data=[
 {id:'cuerpo',type:'concept',g:2,title:'Cuerpo y participación',sub:'Arte multimedia',desc:'La persona como coautora',html:'<p>La obra interactiva configura condiciones para que el participante transforme la experiencia. En DESBORDE, el cuerpo y la voz son entradas del sistema, mientras la imagen conserva la huella de las acciones. El resultado no se define enteramente de antemano.</p>',rel:['desborde','ml5','sound','levin','hemmer']}
 ];
 const types={tp:'Producción',tech:'Tecnología',ref:'Referente',concept:'Concepto'};const byId=Object.fromEntries(data.map(d=>[d.id,d]));
-const desktop={varela:[24,37],presencia:[76,37],desborde:[50,75],p5:[14,16],resolume:[85,16],after:[94,48],ml5:[36,93],sound:[64,93],ia:[82,59],narrativa:[11,58],espacio:[66,15],tiempo:[50,34],cuerpo:[50,60]};
-const mobile={varela:[23,25],presencia:[76,25],desborde:[50,72],p5:[15,15],resolume:[82,15],after:[83,36],ml5:[23,84],sound:[77,84],ia:[82,46],narrativa:[25,38],espacio:[65,9],tiempo:[50,51],cuerpo:[23,62]};
+const desktop={varela:[24,37],presencia:[76,37],desborde:[50,75],p5:[14,16],resolume:[85,16],after:[94,48],ml5:[36,93],sound:[64,93],ia:[50,49],narrativa:[11,58],espacio:[66,15],tiempo:[50,34],cuerpo:[50,60]};
+const mobile={varela:[23,25],presencia:[76,25],desborde:[50,72],p5:[15,15],resolume:[82,15],after:[83,36],ml5:[23,84],sound:[77,84],ia:[53,39],narrativa:[25,38],espacio:[65,9],tiempo:[50,51],cuerpo:[23,62]};
 const nodes = document.querySelector('#nodes');
 const canvas = document.querySelector('#field');
 const ctx = canvas.getContext('2d');
@@ -41,6 +41,7 @@ for (const id of Object.keys(desktop)) {
 
 let coords = desktop;
 let width, height;
+const positions = new Map();
 let hovered = null, focused = null, selected = null;
 let filter = 'all';
 const dialog = document.querySelector('#detail');
@@ -82,11 +83,6 @@ for (const id of Object.keys(desktop)) {
 
 function renderNodes() {
   coords = innerWidth <= 760 ? mobile : desktop;
-  for (const [id, [x, y]] of Object.entries(coords)) {
-    const button = mapButtons.get(id);
-    button.style.left = x + '%';
-    button.style.top = y + '%';
-  }
   const rect = canvas.getBoundingClientRect();
   width = rect.width;
   height = rect.height;
@@ -96,13 +92,34 @@ function renderNodes() {
   highlightMap();
 }
 
+function positionMap(groupInView) {
+  const compact = coords === mobile;
+  for (const [id, [x, y]] of Object.entries(coords)) {
+    const group = byId[id].g;
+    const [originX, originY] = coords[anchors[group]] ?? [x, y];
+    const scale = groupInView === -1 || id === 'ia' ? 1 : group === groupInView ? (compact ? 1.12 : 1.24) : (compact ? 0.9 : 0.82);
+    const button = mapButtons.get(id);
+    const marginX = button.offsetWidth * scale / 2 + 4;
+    const marginY = button.offsetHeight * scale / 2 + 4;
+    const px = (originX + (x - originX) * scale) * width / 100;
+    const py = (originY + (y - originY) * scale) * height / 100;
+    const centerX = Math.min(width - marginX, Math.max(marginX, px));
+    const centerY = Math.min(height - marginY, Math.max(marginY, py));
+    positions.set(id, [centerX, centerY]);
+    button.style.left = centerX + 'px';
+    button.style.top = centerY + 'px';
+    button.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+  }
+}
+
 function point(id) {
-  const [x, y] = coords[id];
-  return [x * width / 100, y * height / 100];
+  return positions.get(id);
 }
 
 function highlightMap() {
   const active = hovered ?? focused ?? selected;
+  const groupInView = anchors.indexOf(active);
+  positionMap(groupInView);
   const related = new Set();
   const emphasized = [];
 
@@ -134,9 +151,10 @@ function highlightMap() {
 
   anchors.forEach((id, group) => {
     const [x, y] = point(id);
+    const scale = groupInView === -1 ? 1 : group === groupInView ? 1.24 : 0.76;
     ctx.strokeStyle = colors[group] + '40';
     for (let ring = 0; ring < 30; ring++) {
-      const radius = 24 + ring * Math.min(width, height) * 0.006;
+      const radius = (24 + ring * Math.min(width, height) * 0.006) * scale;
       ctx.beginPath();
       ctx.ellipse(x, y, radius * 1.65, radius * 0.7, (group - 1) * 0.9 + ring * 0.105, 0, Math.PI * 2);
       ctx.stroke();
@@ -152,7 +170,11 @@ function highlightMap() {
   }
 
   ctx.lineWidth = 1;
-  for (const edge of edges.values()) drawEdge(edge, active ? '#20252220' : '#20252248');
+  for (const edge of edges.values()) {
+    const [from, to] = edge;
+    const crossesGroups = byId[from].g !== byId[to].g;
+    drawEdge(edge, crossesGroups || !active ? '#20252266' : '#20252230');
+  }
   if (active) {
     ctx.lineWidth = 3;
     for (const edge of emphasized) drawEdge(edge, colors[byId[active].g]);
