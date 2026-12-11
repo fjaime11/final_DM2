@@ -9,3 +9,18 @@
 .map-connections li{border-top:1px solid var(--line);padding-top:8px}
 .map-connections strong{display:block;margin-bottom:4px;font-size:14px}
 .map-connections p{margin:0;font-size:14px;line-height:1.5}
+
+.comparison{padding:32px 4vw 48px;border-top:1px solid var(--line)}
+.comparison h2{margin:0 0 24px;font-size:clamp(28px,4vw,54px);letter-spacing:-.04em}
+.comparison-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.comparison-project{border:1px solid var(--line);border-top:4px solid var(--project-color);padding:16px}
+.comparison-varela{--project-color:var(--orange)}
+.comparison-presencia{--project-color:var(--blue)}
+.comparison-desborde{--project-color:var(--purple)}
+.comparison-project h3{margin:0 0 12px;color:var(--project-color);font-size:clamp(18px,2.3vw,27px)}
+.comparison-project dl{margin:0}
+.comparison-project dl div{padding:10px 0;border-top:1px solid var(--line)}
+.comparison-project dl div:last-child{padding-bottom:0}
+.comparison-project dt{font:12px/1.5 var(--mono);margin-bottom:4px}
+.comparison-project dd{margin:0;font-size:15px;line-height:1.45}
+@media(max-width:760px){.comparison-grid{grid-template-columns:1fr}.comparison{padding-bottom:32px}}
